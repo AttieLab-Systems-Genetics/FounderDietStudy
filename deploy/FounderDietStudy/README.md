@@ -3,7 +3,7 @@
 This folder has instructions for deploying the Founder Diet Study Shiny App to RStudio Connect.
 The app is deployed at <https://connect.doit.wisc.edu/FounderDietStudy/>.
 The code is in
-[byandell-sysgen/FounderDietStudy/deployNew](https://github.com/byandell-sysgen/FounderDietStudy/tree/main/deployNew).
+[byandell-sysgen/FounderDietStudy/deploy/FounderDietStudy](https://github.com/byandell-sysgen/FounderDietStudy/tree/main/deploy/FounderDietStudy).
 Key files are:
 
 - [`app.R`](app.R): R Shiny App code

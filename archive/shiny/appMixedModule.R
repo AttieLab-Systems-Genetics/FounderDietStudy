@@ -1,0 +1,78 @@
+dirpath <- file.path("~", "founder_diet_study")
+dirpath <- file.path(dirpath, "HarmonizedData")
+traitSignal <- readRDS(file.path(dirpath, "liverSignal.rds"))
+traitStats <- readRDS(file.path(dirpath, "liverStats.rds"))
+traitModule <- readRDS(file.path(dirpath, "traitModule.rds"))
+
+################################################################
+
+title <- "Shiny Module Contrast Module"
+
+ui <- function() {
+  
+  shiny::fluidPage(
+    shiny::titlePanel(title),
+    shiny::sidebarLayout(
+      shiny::sidebarPanel(
+        shiny::uiOutput("dataset"),
+        foundr::shinyContrastTableInput("shinyContrastTable"),
+        shiny::uiOutput("strains")
+      ),
+      
+      shiny::mainPanel(
+#        shiny::uiOutput("intro"),
+        shinyMixedModuleOutput("shinyMixedModule")
+      )
+    ))
+}
+
+server <- function(input, output, session) {
+  
+  # *** need persistent module choice (reactiveVal)
+  # *** table from traits()
+  # *** sliders from Volcano
+  # *** simplify using traitModule as below
+  # *** move module choice to side panel
+  
+  # MODULE
+  # Contrast Trait Table
+  contrastOutput <- foundr::shinyContrastTable("shinyContrastTable",
+    input, input, traitSignal, traitStats, customSettings)
+  # Contrast Modules.
+  moduleOutput <- shinyMixedModule("shinyMixedModule",
+    input, input, traitContrPval, traitModule)
+  
+  # SERVER-SIDE INPUTS
+  output$dataset <- shiny::renderUI({
+    # Dataset selection.
+    datasets <- unique(traitStats$dataset)
+    datasets <- datasets[datasets %in% c("LivIso",)]
+    selected <- "MixMod"
+    
+    # Get datasets.
+    shiny::selectInput("dataset", "Datasets:",
+                       datasets, selected, multiple = TRUE)
+  })
+  output$strains <- shiny::renderUI({
+    choices <- names(foundr::CCcolors)
+    shiny::checkboxGroupInput(
+      "strains", "Strains",
+      choices = choices, selected = choices, inline = TRUE)
+  })
+  
+  traitContrPval <- reactive({
+    shiny::req(contrastOutput())
+    pvalue <- attr(traitModule, "p.value") # set by construction of `traitModule`
+    if(is.null(pvalue)) pvalue <- 1.0
+    
+    dplyr::filter(shiny::req(contrastOutput()), .data$p.value <= pvalue)
+  })
+  
+  output$intro <- renderUI({
+    shiny::renderText("intro", {
+      paste("Guideline is to have power of 6 and size of 4 for unsigned modules.")
+    })
+  })
+}
+
+shiny::shinyApp(ui = ui, server = server)

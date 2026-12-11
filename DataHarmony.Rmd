@@ -9,7 +9,7 @@ params:
 ---
 
 This uses tools in
-[foundrHarmony](https://github.com/AttieLab-Systems-Genetics/foundrHarmony).
+[foundrHarmony](https://github.com/byandell-sysgen/foundrHarmony).
 
 ```{r}
 harmonizeddir <- file.path(params$rootdir, "HarmonizedData")
@@ -202,7 +202,7 @@ foundrHarmony::harmonize("LivEnrich", links, LivEnrichHarmony, annot,
 
 ## Module: WGCNA module eigentraits
 
-See <WGCNA.Rmd> and <WGCNAmixed.Rmd> for construction of `traitModule`.
+See [modules/WGCNA.Rmd](modules/WGCNA.Rmd) and [modules/WGCNAmixed.Rmd](modules/WGCNAmixed.Rmd) for construction of `traitModule`.
 
 ```{r}
 traitModule <- readRDS(file.path("traitModule.rds"))

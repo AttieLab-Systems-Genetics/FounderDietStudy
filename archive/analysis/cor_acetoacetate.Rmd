@@ -1,0 +1,134 @@
+---
+title: "Correlations-keto"
+output: html_document
+date: "2023-07-10"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+library(tidyverse)
+library(ggplot2)
+```
+```{r}
+datapath <- "/Users/adattie/Library/CloudStorage/Box-Box/R stuff/HarmonizedData"
+```
+
+```{r}
+Livmet <- readRDS(file.path(datapath,"LivMet/LivMetData.rds")) %>%
+  rename(diet = "condition")
+```
+
+```{r}
+LivRNA <- readRDS(file.path(datapath,"LivRna/LivRnaData.rds")) %>% 
+  rename(diet = "condition")
+```
+
+```{r}
+Livmet %>%
+  filter(trait=="ACETOACETATE")
+```
+
+## correlations between RNA and acetoacetate levels.
+
+```{r}
+rnajoin <- left_join(
+  LivRNA,
+  Livmet %>%
+    filter(trait=="ACETOACETATE")  %>%
+    select(-trait),
+  by = c("strain", "sex", "animal", "diet"),
+  suffix = c(".RNA", ".ace"))
+```
+
+```{r}
+cor_acetoacetate <- unlist(map(
+  split(rnajoin, rnajoin$trait), function(x) cor(x$value.RNA, x$value.ace)
+))
+```
+
+```{r}
+summary(cor_acetoacetate)
+```
+
+```{r}
+cor_acetoacetate[abs(cor_acetoacetate) > 0.6] 
+```
+
+```{r}
+hist(cor_acetoacetate)
+```
+
+# Aacs story
+
+```{r}
+cor_acetoacetate["Aacs"]
+```
+
+```{r}
+rnajoin %>%
+  filter(trait == "Aacs")
+```
+
+```{r}
+ggplot(
+  rnajoin %>%
+    filter(trait == "Aacs")) +
+  aes(x = value.RNA, y = value.ace, col = strain) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  facet_grid(sex ~ diet)
+```
+
+
+```{r}
+ggplot(
+  rnajoin %>%
+    filter(trait == "Aacs",
+           strain != "CAST")) +
+  aes(x = value.RNA, y = value.ace, col = strain) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  facet_grid(sex ~ diet, scales = "free")
+```
+
+This is not clear cut. However, it does not examine serum cholesterol, which is in another dataset,
+
+# Hmgcl story
+
+```{r}
+cor_acetoacetate["Hmgcl"]
+```
+
+```{r}
+rnajoin %>%
+  filter(trait == "Hmgcl")
+```
+
+```{r}
+ggplot(
+  rnajoin %>%
+    filter(trait == "Hmgcl")) +
+  aes(x = value.RNA, y = value.ace, col = strain) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  facet_grid(sex ~ diet)
+```
+
+
+```{r}
+ggplot(
+  rnajoin %>%
+    filter(trait == "Hmgcl",
+           strain != "CAST")) +
+  aes(x = value.RNA, y = value.ace, col = strain) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  facet_grid(sex ~ diet, scales = "free")
+```
+
+We want to look at the "ratio" of Aacs and Hmgcl, but because these are sort of on a log scale, I might use the difference. To do this will involve some steps to align data, etc.
+
+Also may want to have a simple plot routine to reduce cut and paste, etc.

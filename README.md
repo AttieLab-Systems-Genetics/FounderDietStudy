@@ -1,90 +1,28 @@
-# Support repository for Founder Diet Study
+# Founder Diet Study Data Harmonization
 
-See [data/ReadMe.md](https://github.com/byandell/FounderDietStudy/blob/main/data/ReadMe.md) for information on raw data.
+This repository uses [foundrHarmony](https://github.com/byandell-sysgen/foundrHarmony) to take raw data from the Attie Lab Founder Diet Study and produce harmonized datasets for downstream analysis and interactive Shiny apps.
 
-See [https://data-viz.it.wisc.edu/FounderDietStudy/](https://data-viz.it.wisc.edu/FounderDietStudy/) app (limited access) for interactive data tool.
-More information found on [Shared Google Drive](https://drive.google.com/drive/u/1/folders/0AGugqlk2Del8Uk9PVA) (limited invitations).
+## Repository Layout
 
-# Interactive App
+- [`DataHarmony.Rmd`](DataHarmony.Rmd): Primary driver script that harmonizes raw datasets and binds them into RDS objects for Shiny tools.
+- [`R/`](R/): Study-specific harmonization functions (`PhysioHarmony`, `MetHarmony`, `LivRnaHarmony`, `LipidHarmony`, `EnrichHarmony`, `Enrich3Harmony`, `LivEnrichHarmony`) called by `DataHarmony.Rmd`.
+- [`data/`](data/): Data manifests and documentation:
+  - [`data/RawData/source.csv`](data/RawData/source.csv) and [`data/RawData/ReadMe.md`](data/RawData/ReadMe.md)
+  - [`data/HarmonizedData/ReadMe.md`](data/HarmonizedData/ReadMe.md)
+- [`modules/`](modules/): WGCNA module construction scripts ([`WGCNA.Rmd`](modules/WGCNA.Rmd), [`WGCNAmixed.Rmd`](modules/WGCNAmixed.Rmd), [`WGCNAmixed_Data.Rmd`](modules/WGCNAmixed_Data.Rmd)) used to build `traitModule.rds`.
+- [`deploy/`](deploy/): Active Posit Connect Shiny app deployment bundles:
+  - [`deploy/FounderDietStudy/`](deploy/FounderDietStudy/) — deployed at <https://connect.doit.wisc.edu/FounderDietStudy/>
+  - [`deploy/FounderLiverDietStudy/`](deploy/FounderLiverDietStudy/) — deployed at <https://connect.doit.wisc.edu/FounderLiverDietStudy/>
+- [`inst/chats/`](inst/chats/): Working notes and prompts for repository maintenance and harmonization runs.
+- [`archive/`](archive/): Legacy 2023–2024 exploratory scripts (`analysis/`), standalone Shiny/SQLite prototypes (`shiny/`), and frozen v1.4 deployment bundles (`deploy/`).
 
-- [https://data-viz.it.wisc.edu/FounderDietStudy/](https://data-viz.it.wisc.edu/FounderDietStudy/): interactive app on RStudio Connect
-- [app.R](https://github.com/byandell/FounderDietStudy/blob/main/app.R): code for app
-- [foundrDietStudy.R](https://github.com/byandell/FounderDietStudy/blob/main/foundrDietStudy.R): support code for app
-- [https://github.com/byandell/foundr](https://github.com/byandell/foundr): support package for app
+## Archived Data
 
-# Support Rmarkdown Document
+Raw and harmonized data files are archived on [ResearchDrive](https://kb.wisc.edu/researchdata/internal/page.php?id=93998#connect) (Attie Lab access) and [Shared Google Drive](https://drive.google.com/drive/u/1/folders/0AGugqlk2Del8Uk9PVA) (limited invitations):
 
-- [FounderDietStudy_Data.Rmd](https://github.com/byandell/FounderDietStudy/blob/main/FounderDietStudy_Data.Rmd): Harmonize raw data for further analysis.
-- [FounderDietStudy.Rmd](https://github.com/byandell/FounderDietStudy/blob/main/FounderDietStudy.Rmd): initial study of founder diet study 
-- [FounderDietStudy_cor.Rmd](https://github.com/byandell/FounderDietStudy/blob/main/FounderDietStudy_cor.Rmd): correlation study across founders
-- [FounderDietExplore.Rmd](https://github.com/byandell/FounderDietStudy/blob/main/FounderDietExplore.Rmd)
+- `RawData`: Data collated by Mark Keller (much copied from the [Founder diet data Google Drive](https://drive.google.com/drive/u/1/folders/1v2xyz0s0ELYkEwMdEOMjAvLVWJA1OkGG)).
+- `HarmonizedData`: Harmonized datasets produced via `DataHarmony.Rmd`.
 
-# Archived Data
-
-Data are archived in [ResearchDrive](https://kb.wisc.edu/researchdata/internal/page.php?id=93998#connect) with access via Attie Lab. They include the following:
-
-- RawData
-  + Data collated by Mark Keller. Much copied from [Founder diet data Google Drive](https://drive.google.com/drive/u/1/folders/1v2xyz0s0ELYkEwMdEOMjAvLVWJA1OkGG).
-- HarmonizedData
-  + Beginnings of harmonized data developed by Brian Yandell.
+## Contact
 
 Brian S. Yandell <brian.yandell@wisc.edu>
-30 January 2023
-
-4 Sep 2024
-
-Founder apps are in transition to new `foundr/foundrShiny` configuration.
-As of today, all 3 default connect apps (`/Founder*Study`) have the new
-configuration, using the `foundrBase` branch. 
-Apps `/OldFounder*Study` use the `v1.4` branch of `foundr` package,
-which is frozen.
-Apps `/OrigFounder*Study` use the `main` branch of `foundr` package,
-and will break when the `foundrBase` branch is merged back into `main`.
-
-## FounderLiverDietStudy
-- <https://connect.doit.wisc.edu/FounderLiverDietStudy/>
-  + `./deployLiverNew` 1.5.0 9/4/24
-  + connect name `deployLiverNew`
-  + uses `foundr` branch "foundrBase"
-- <https://connect.doit.wisc.edu/OldFounderLiverDietStudy/>
-  + `./deployLiver` 1.4.1 9/4/24
-  + connect name `deployLiver`
-  + old version
-  + uses static `foundr` branch v1.4 
-- <https://connect.doit.wisc.edu/OrigFounderLiverDietStudy/>
-  + `./deployLiver` 1.4.1 9/4/24
-  + connect name `deployLiver`
-  + older version that will die when "foundrBase" is merged
-- <https://connect.doit.wisc.edu/WorkFounderLiverDietStudy/>
-  + <https://workbench.doit.wisc.edu> directory `./data/deployLiver`
-  + workbench name `shinyApp_Liver` 6/7/24
-  + has liver data but is somehow messed up
-    + named `Founder Diet Study`
-    + uses `foundrShiny` but `foundr` v1.4
-  
-## FounderDietStudy
-- <https://connect.doit.wisc.edu/FounderDietStudy/>
-  + `./deployNew` 1.5.0 9/4/24
-  + connect name `deployNew`
-  + uses `foundr` branch "foundrBase"
-- <https://connect.doit.wisc.edu/OldFounderDietStudy/>
-  + `./deploy` 1.4.1 9/4/24
-  + connect name `deploy`
-  + old version
-  + uses static `foundr` branch v1.4 
-- <https://connect.doit.wisc.edu/OrigFounderDietStudy/>
-  + `./deploy` 1.4.1 5/9/24
-  + connect name `deploy`
-  + older version that will die when "foundrBase" is merged
-  
-## FounderCalciumStudy
-- <https://connect.doit.wisc.edu/FounderCalciumStudy/>
-  + `./deployCalcium` 1.5.0 9/4/24
-  + connect name `deployCalcium`
-  + uses `foundr` branch "foundrBase"
-- <https://connect.doit.wisc.edu/OldFounderCalciumStudy/>
-  + `./deployCalcium` 1.4.1 5/9/24
-  + connect name `deployCalcium`
-  + older version that will die when "foundrBase" is merged
-
-
