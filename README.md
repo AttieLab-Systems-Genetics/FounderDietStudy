@@ -18,10 +18,19 @@ This repository uses [foundrHarmony](https://github.com/byandell-sysgen/foundrHa
 
 ## Archived Data
 
-Raw and harmonized data files are archived on [ResearchDrive](https://kb.wisc.edu/researchdata/internal/page.php?id=93998#connect) (Attie Lab access) and [Shared Google Drive](https://drive.google.com/drive/u/1/folders/0AGugqlk2Del8Uk9PVA) (limited invitations):
+Raw and harmonized data files are archived on
+[UW-Madison ResearchDrive](https://it.wisc.edu/services/researchdrive/)
+(Attie Lab access)
+and
+[Shared Google Drive](https://drive.google.com/drive/u/1/folders/0AGugqlk2Del8Uk9PVA)
+(limited invitations):
 
 - `RawData`: Data collated by Mark Keller (much copied from the [Founder diet data Google Drive](https://drive.google.com/drive/u/1/folders/1v2xyz0s0ELYkEwMdEOMjAvLVWJA1OkGG)).
 - `HarmonizedData`: Harmonized datasets produced via `DataHarmony.Rmd`.
+
+See
+[founder_diet_study](https://github.com/AttieLab-Systems-Genetics/founder_diet_study)
+for details on the data.
 
 ## Contact
 
